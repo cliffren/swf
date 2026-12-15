@@ -9,6 +9,18 @@ argument-hint: "[section]"
 
 Generate a paper outline or draft a specific section based on project documentation.
 
+## Writing standard: use the nature-writing plugin if it is installed
+
+Before outlining, drafting or checking anything, check whether the nature-writing system is installed: the `nature-writing:write` skill appears in your skill list.
+
+- If it is installed, invoke `nature-writing:write`, read the `RULES.md` it points to, and follow it. Its rules take precedence over the defaults in this file:
+  - **Outline** (`/swf:paper`): first build the argument map from its template and save it as `docs/paper/argument_map.md`. The map must check that the core claim has direct evidence in the experiment records, and it must list the gaps. Ask the user to confirm the main line, then write `docs/paper/outline.md` from the map. Results subsections follow the map's chain of claims, not the fixed Benchmark / Case / Performance headings below. Keep the Declarations and Metadata parts of the outline.
+  - **Section drafts** (`/swf:paper <section>`): read the matching chapter of the writing system and `docs/paper/argument_map.md` before drafting. Keep this file's `[FIG:X]`, `[TABLE:X]` and `[EXP:…]` markers so every number traces to an experiment record. Add the writing system's `[TODO]`, `[CITE]` and `[CHECK]` placeholders, and end each draft with its gap list.
+  - **Checklist** (`/swf:paper checklist`): run the writing system's pre-submission check (`RULES.md` §6) and its reporting chapter, as well as `reference/paper-checklist.md`. Where they disagree, for example on abstract length, the writing system wins.
+  - The timing table below still says when each section can be written. When several sections are drafted at once, use the writing system's order.
+  - Research content still comes only from this project's docs, experiment records and results, as listed below. The writing system never supplies it.
+- If it is not installed, use the defaults below.
+
 ## Input
 
 `$ARGUMENTS` — optional section name. If omitted, generate the full outline.

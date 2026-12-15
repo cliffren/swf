@@ -8,8 +8,17 @@
     {
       "name": "swf",
       "description": "Scientific Workflow: multi-project research lifecycle management with Linear integration",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "source": "./"
+    },
+    {
+      "name": "nature-writing",
+      "description": "Optional companion to /swf:paper: writing system for Nature-family computational-methods papers (argument structure, section rules, logic review). Private repository; needs access.",
+      "version": "0.1.0",
+      "source": {
+        "source": "github",
+        "repo": "cliffren/nature-writing-system"
+      }
     }
   ]
 }
