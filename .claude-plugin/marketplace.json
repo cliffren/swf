@@ -23,7 +23,7 @@
     {
       "name": "nfds",
       "description": "Optional companion to /swf:fig: NFDS, the Nature Figure Design System (figure size, grid, type, colour, Fig. 1 framework diagrams, panel types, narrative, legends). Private repository; needs access.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": {
         "source": "github",
         "repo": "cliffren/nature-figure-design"
