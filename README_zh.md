@@ -15,14 +15,42 @@ claude mcp add --transport http linear-server https://mcp.linear.app/mcp -s user
 # 前置：确保 GitHub CLI 已登录
 gh auth status
 
-# 1. 添加 marketplace
-claude plugin marketplace add cliffren/swf
+# 1. 添加 marketplace（用完整的 HTTPS 地址，没有 GitHub SSH 密钥的电脑也能用）
+claude plugin marketplace add https://github.com/cliffren/swf.git
 
 # 2. 安装插件（marketplace 名来自 marketplace.json：swf-marketplace）
 claude plugin install swf@swf-marketplace
 ```
 
-然后重启 Claude Code，或在其中运行 `/reload-plugins`。第 1-2 步也可以在 Claude Code 内用斜杠命令执行（`/plugin marketplace add cliffren/swf`、`/plugin install swf@swf-marketplace`）。安装后运行 `/swf:init-linear` 初始化 Linear 工作区。
+然后重启 Claude Code，或在其中运行 `/reload-plugins`。第 1-2 步也可以在 Claude Code 内用斜杠命令执行（`/plugin marketplace add https://github.com/cliffren/swf.git`、`/plugin install swf@swf-marketplace`）。安装后运行 `/swf:init-linear` 初始化 Linear 工作区。
+
+### 可选配套插件
+
+同一个 marketplace 里还有两个插件，装上后 `/swf:paper` 和 `/swf:fig` 会按更完整的标准来做。不装也不影响使用 SWF：没装哪个，对应的命令就用 SWF 自带的默认做法。
+
+| 插件 | 配合的命令 | 提供什么 |
+|---|---|---|
+| `nature-writing` | `/swf:paper` | Nature 系列计算方法论文的写作系统：写大纲前先出论证图，规定每一节必须交代什么，对草稿做逻辑审查 |
+| `nfds` | `/swf:fig` | NFDS 图设计系统：图幅尺寸、面板网格、字号、配色、框架图、各类面板、图注 |
+
+两个插件的仓库都是私有的，安装前要满足两条：
+
+1. **访问权限**：你的 GitHub 账号要能读取对应仓库（`cliffren/nature-writing-system` 或 `cliffren/nature-figure-design`），请仓库主人把你加为协作者。
+2. **已保存的 HTTPS 登录凭据**：Claude Code 用 HTTPS 拉取代码，过程中不会弹出登录框，所以 git 里必须事先存好 GitHub 的登录凭据。用 GitHub CLI 的话：
+   ```bash
+   gh auth login
+   gh auth setup-git
+   ```
+
+然后按需安装其中一个或两个（SWF 0.1.3 及以上会自动识别）：
+
+```bash
+claude plugin marketplace update swf-marketplace
+claude plugin install nature-writing@swf-marketplace
+claude plugin install nfds@swf-marketplace
+```
+
+两个插件也可以脱离 SWF 单独使用：直接让 Claude 帮你写或修改论文某一节、设计某张图，它会调用 `nature-writing:write` 或 `nfds:nfds-figure`。以后更新时，先运行 `claude plugin marketplace update swf-marketplace`，再运行 `claude plugin update <插件名>@swf-marketplace`。
 
 ## 快速开始
 

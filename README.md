@@ -15,14 +15,42 @@ claude mcp add --transport http linear-server https://mcp.linear.app/mcp -s user
 # Prerequisite: ensure GitHub CLI is authenticated
 gh auth status
 
-# 1. Add the marketplace
-claude plugin marketplace add cliffren/swf
+# 1. Add the marketplace (the full HTTPS address works on machines without a GitHub SSH key)
+claude plugin marketplace add https://github.com/cliffren/swf.git
 
 # 2. Install the plugin (the marketplace name comes from marketplace.json: swf-marketplace)
 claude plugin install swf@swf-marketplace
 ```
 
-Then restart Claude Code, or run `/reload-plugins` inside it. Steps 1-2 also work as slash commands inside Claude Code (`/plugin marketplace add cliffren/swf`, `/plugin install swf@swf-marketplace`). After installation, run `/swf:init-linear` to set up your Linear workspace.
+Then restart Claude Code, or run `/reload-plugins` inside it. Steps 1-2 also work as slash commands inside Claude Code (`/plugin marketplace add https://github.com/cliffren/swf.git`, `/plugin install swf@swf-marketplace`). After installation, run `/swf:init-linear` to set up your Linear workspace.
+
+### Optional companion plugins
+
+The same marketplace lists two more plugins that give `/swf:paper` and `/swf:fig` a fuller standard to follow. SWF works without them: if a companion is not installed, its command uses SWF's built-in defaults.
+
+| Plugin | Used by | What it adds |
+|---|---|---|
+| `nature-writing` | `/swf:paper` | A writing system for Nature-family computational-methods papers: an argument map before the outline, what each section must report, a logic review of drafts |
+| `nfds` | `/swf:fig` | NFDS, the Nature Figure Design System: figure size, panel grid, type, colour, framework diagrams, panel types, legends |
+
+Both repositories are private, so installing one needs two things:
+
+1. **Access.** Your GitHub account needs read access to the repository (`cliffren/nature-writing-system` or `cliffren/nature-figure-design`). Ask the owner to add you as a collaborator.
+2. **A stored HTTPS credential.** Claude Code clones over HTTPS and never prompts for a login, so git must already hold a GitHub credential. With the GitHub CLI:
+   ```bash
+   gh auth login
+   gh auth setup-git
+   ```
+
+Then install either or both (SWF 0.1.3 or later detects them on its own):
+
+```bash
+claude plugin marketplace update swf-marketplace
+claude plugin install nature-writing@swf-marketplace
+claude plugin install nfds@swf-marketplace
+```
+
+Each also works without SWF. Ask for help writing or reviewing a paper section, or designing a figure, and Claude calls `nature-writing:write` or `nfds:nfds-figure`. To update later, run `claude plugin marketplace update swf-marketplace`, then `claude plugin update <plugin>@swf-marketplace`.
 
 ## Quick Start
 
