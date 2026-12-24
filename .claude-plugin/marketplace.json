@@ -14,7 +14,7 @@
     {
       "name": "nature-writing",
       "description": "Optional companion to /swf:paper: writing system for Nature-family computational-methods papers (argument structure, section rules, logic review). Private repository; needs access.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": {
         "source": "url",
         "url": "https://github.com/cliffren/nature-writing-system.git"
